@@ -276,6 +276,23 @@
     }
   }
 
+  function shareExport(filename, content, mime) {
+    var file = null;
+    try { file = new File([content], filename, { type: mime || 'text/plain' }); }
+    catch (e) { file = null; }
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: filename })
+        .catch(function () { /* user cancelled share sheet */ });
+    } else if (navigator.share) {
+      navigator.share({ title: filename, text: content })
+        .catch(function () { copyText(content, 'SRT'); });
+    } else {
+      // No Web Share (older browser): download, copy as last resort.
+      download(filename, content, mime);
+      toast('Share support illa — file download aagudhu ⬇');
+    }
+  }
+
   function handleExport(kind) {
     if (!state.captions.length) {
       toast('Mudhalla captions ready pannunga, apram export pannunga.');
@@ -305,6 +322,10 @@
         break;
       case 'copy-srt':
         copyText(Captions.toSRT(state.captions, 'tamil'), 'SRT');
+        break;
+      case 'share-srt':
+        shareExport('tanglish-captions-tamil.srt',
+          Captions.toSRT(state.captions, 'tamil'), 'text/plain');
         break;
     }
   }
@@ -367,6 +388,39 @@
       renderPreview();
     });
   });
+
+  /* ---- PWA: install prompt (Android/Chrome) + offline (Android + iOS) ---- */
+  var deferredInstall = null;
+  var installBtn = $('installBtn');
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    ev.preventDefault();
+    deferredInstall = ev;
+    if (installBtn) installBtn.hidden = false;
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function () {
+        deferredInstall = null;
+        installBtn.hidden = true;
+      });
+    });
+  }
+  window.addEventListener('appinstalled', function () {
+    deferredInstall = null;
+    if (installBtn) installBtn.hidden = true;
+    toast('App install aayiduchu 📱 Home screen-la irundhu open pannunga.');
+  });
+
+  if ('serviceWorker' in navigator &&
+      (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {
+        /* offline cache unavailable — app still works online */
+      });
+    });
+  }
 
   render();
 })();
