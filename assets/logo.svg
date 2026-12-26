@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tanglish Caption Studio logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#c75a08"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0b0b10"/>
+  <rect x="18" y="18" width="476" height="476" rx="98" fill="none" stroke="url(#g)" stroke-width="10"/>
+  <!-- caption bubble -->
+  <path d="M96 118h320a44 44 0 0 1 44 44v168a44 44 0 0 1-44 44H238l-92 76v-76H96a44 44 0 0 1-44-44V162a44 44 0 0 1 44-44z" fill="#ffffff"/>
+  <text x="150" y="292" font-family="'Noto Sans Tamil',system-ui,sans-serif" font-size="150" font-weight="800" fill="#0b0b10">த</text>
+  <rect x="268" y="196" width="132" height="30" rx="15" fill="url(#g)"/>
+  <rect x="268" y="250" width="96" height="30" rx="15" fill="#0b0b10" opacity=".82"/>
+  <rect x="268" y="304" width="116" height="30" rx="15" fill="#0b0b10" opacity=".35"/>
+</svg>

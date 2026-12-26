@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-label="Tanglish Caption Studio by Danger">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#c75a08"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".86" cy=".05" r=".75">
+      <stop offset="0" stop-color="#ff7a1a" stop-opacity=".38"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="400" fill="#0b0b10"/>
+  <rect width="1280" height="400" fill="url(#glow)"/>
+  <rect x="0" y="392" width="1280" height="8" fill="url(#g)"/>
+  <!-- logo mark -->
+  <g transform="translate(72,72) scale(0.5)">
+    <rect width="512" height="512" rx="112" fill="#12121a"/>
+    <rect x="18" y="18" width="476" height="476" rx="98" fill="none" stroke="url(#g)" stroke-width="10"/>
+    <path d="M96 118h320a44 44 0 0 1 44 44v168a44 44 0 0 1-44 44H238l-92 76v-76H96a44 44 0 0 1-44-44V162a44 44 0 0 1 44-44z" fill="#ffffff"/>
+    <text x="150" y="292" font-family="'Noto Sans Tamil',system-ui,sans-serif" font-size="150" font-weight="800" fill="#0b0b10">த</text>
+    <rect x="268" y="196" width="132" height="30" rx="15" fill="url(#g)"/>
+    <rect x="268" y="250" width="96" height="30" rx="15" fill="#0b0b10" opacity=".82"/>
+    <rect x="268" y="304" width="116" height="30" rx="15" fill="#0b0b10" opacity=".35"/>
+  </g>
+  <text x="372" y="150" font-family="system-ui,'Segoe UI',Roboto,sans-serif" font-size="64" font-weight="850" fill="#f5f3ef" letter-spacing="-1">Tanglish Caption Studio</text>
+  <text x="376" y="208" font-family="system-ui,'Segoe UI',Roboto,sans-serif" font-size="30" font-weight="650" fill="#ffb347">Tanglish-la script ezhudhu. Tamil caption ready.</text>
+  <text x="376" y="262" font-family="system-ui,'Segoe UI',Roboto,sans-serif" font-size="24" fill="#a7a3b5">Free · Private · Offline — SRT / VTT export · 9:16 preview</text>
+  <g font-family="system-ui,'Segoe UI',Roboto,sans-serif">
+    <rect x="376" y="292" width="420" height="46" rx="23" fill="url(#g)"/>
+    <text x="586" y="323" text-anchor="middle" font-size="23" font-weight="800" fill="#ffffff">by Danger — Full Stack Developer</text>
+  </g>
+</svg>
