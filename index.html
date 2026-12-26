@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tanglish Caption Studio — free, private, offline tool to turn Tanglish scripts into editable Tamil captions with SRT/VTT export and 9:16 preview.">
+<meta name="theme-color" content="#0b0b10">
+<title>Tanglish Caption Studio — Tanglish → Tamil Captions, Free</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="logo" src="assets/logo.svg" alt="Tanglish Caption Studio logo" width="44" height="44">
+    <span class="brand-text">
+      <strong>Tanglish Caption Studio</strong>
+      <small><span class="by-danger">by Danger — Full Stack Developer</span><br>Tanglish → Tamil captions · free · offline</small>
+    </span>
+  </div>
+  <span class="badge">v1 · Open Source</span>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Script Tanglish-la ezhudhu.<br><span class="accent">Caption Tamil-la ready.</span></h1>
+    <p>Shorts, Reels, class videos — unga Tanglish script-a paste pannunga. Tamil captions, timing, 9:16 preview, SRT/VTT export ellame indha page-laye. <strong>No upload. No API key. No account.</strong></p>
+    <ol class="steps">
+      <li><b>1</b> Script paste pannu</li>
+      <li><b>2</b> Tamil check / edit pannu</li>
+      <li><b>3</b> SRT download pannu</li>
+    </ol>
+  </section>
+
+  <div class="layout">
+    <div class="column main-column">
+
+      <section class="card" aria-labelledby="input-heading">
+        <div class="card-head">
+          <h2 id="input-heading">1 · Unga Tanglish script</h2>
+          <button type="button" class="btn btn-ghost btn-small" id="sampleBtn">Sample script podu</button>
+        </div>
+        <label class="field-label" for="scriptInput">Oru caption = oru line. Illa auto-split use pannunga.</label>
+        <textarea id="scriptInput" rows="8" spellcheck="false"
+          placeholder="Vanakkam nanba&#10;Innaikku oru pudhu video kondu vandhu irukken&#10;Indha video romba useful-a irukkum"></textarea>
+        <div class="row wrap-row">
+          <div class="field grow">
+            <label for="splitMode">Caption split</label>
+            <select id="splitMode">
+              <option value="lines" selected>Oru line = oru caption</option>
+              <option value="sentences">Sentence sentence-a pirichu</option>
+              <option value="words">Words count vachu pirichu</option>
+            </select>
+          </div>
+          <div class="field" id="maxWordsField" hidden>
+            <label for="maxWords">Max words / caption</label>
+            <input id="maxWords" type="number" min="2" max="15" step="1" value="6" inputmode="numeric">
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-big" id="convertBtn">Tamil captions ready pannu →</button>
+        <p class="note">⚠️ Conversion best-effort dhaan — common words dictionary + sound rules. Tamil output-a oru vaati check panni, thappu irundha neengale edit pannunga. Perfect-nu naanga solla maattom.</p>
+      </section>
+
+      <section class="card" aria-labelledby="timing-heading">
+        <h2 id="timing-heading">2 · Timing set pannu</h2>
+        <div class="segmented" role="group" aria-label="Timing mode">
+          <button type="button" id="modeFixed" class="seg active" aria-pressed="true">Fixed seconds</button>
+          <button type="button" id="modeWps" class="seg" aria-pressed="false">Words / second (auto)</button>
+        </div>
+        <div class="row wrap-row">
+          <div class="field grow">
+            <label for="startAt">Start time (0:00 format)</label>
+            <input id="startAt" type="text" value="0:00" inputmode="numeric" autocomplete="off">
+          </div>
+          <div class="field grow" id="secondsField">
+            <label for="secondsPerCaption">Seconds / caption</label>
+            <input id="secondsPerCaption" type="number" min="0.8" max="10" step="0.1" value="2.5" inputmode="decimal">
+          </div>
+          <div class="field grow" id="wpsField" hidden>
+            <label for="wordsPerSecond">Words / second</label>
+            <input id="wordsPerSecond" type="number" min="0.8" max="5" step="0.1" value="2.2" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="gapSeconds">Gap (sec)</label>
+            <input id="gapSeconds" type="number" min="0" max="2" step="0.02" value="0.08" inputmode="decimal">
+          </div>
+        </div>
+        <p class="stats" id="statsLine" aria-live="polite">Innum captions illa.</p>
+      </section>
+
+      <section class="card" aria-labelledby="captions-heading">
+        <div class="card-head">
+          <h2 id="captions-heading">3 · Captions check / edit pannu</h2>
+          <button type="button" class="btn btn-ghost btn-small" id="addCaptionBtn">+ Caption add</button>
+        </div>
+        <div id="captionList" class="caption-list">
+          <p class="empty">Mela script paste panni “Tamil captions ready pannu” press pannunga. Illa Sample script try pannunga.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="export-heading">
+        <h2 id="export-heading">4 · Export / Download</h2>
+        <div class="export-grid">
+          <button type="button" class="btn btn-primary" data-export="srt-tamil">⬇ Tamil .srt</button>
+          <button type="button" class="btn btn-secondary" data-export="srt-tanglish">⬇ Tanglish .srt</button>
+          <button type="button" class="btn btn-secondary" data-export="vtt-tamil">⬇ Tamil .vtt</button>
+          <button type="button" class="btn btn-secondary" data-export="txt-tamil">⬇ Caption text (.txt)</button>
+          <button type="button" class="btn btn-ghost" data-export="copy-tamil">📋 Tamil copy pannu</button>
+          <button type="button" class="btn btn-ghost" data-export="copy-srt">📋 SRT copy pannu</button>
+        </div>
+        <p class="note">SRT/VTT file-a CapCut, Premiere, YouTube, VLC-la import panna mudiyum. File unga phone/computer-laye create aagum — engayum upload aagaadhu.</p>
+      </section>
+    </div>
+
+    <aside class="column side-column">
+      <section class="card preview-card" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">9:16 Preview</h2>
+        <div class="phone" id="phonePreview">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-scene">
+            <span class="scene-label">Unga video inga</span>
+            <span class="scene-sub">9:16 · Shorts / Reels</span>
+          </div>
+          <div class="preview-caption pos-bottom" id="previewCaption">
+            <span id="previewCaptionText">வணக்கம் நண்பா!</span>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <div class="row">
+            <button type="button" class="btn btn-secondary grow" id="prevCaptionBtn">◀ Prev</button>
+            <button type="button" class="btn btn-primary grow" id="playPreviewBtn">▶ Play preview</button>
+            <button type="button" class="btn btn-secondary grow" id="nextCaptionBtn">Next ▶</button>
+          </div>
+          <p class="preview-index" id="previewIndex">Caption 0 / 0</p>
+
+          <label class="field-label" for="captionSize">Caption size</label>
+          <input id="captionSize" type="range" min="16" max="40" step="1" value="26">
+
+          <label class="field-label" for="captionPosition">Caption position</label>
+          <select id="captionPosition">
+            <option value="pos-bottom" selected>Bottom (keezha)</option>
+            <option value="pos-middle">Middle (naduvula)</option>
+            <option value="pos-top">Top (mela)</option>
+          </select>
+
+          <span class="field-label" id="highlightLabel">Highlight colour</span>
+          <div class="swatches" role="group" aria-labelledby="highlightLabel">
+            <button type="button" class="swatch active" data-color="#ff7a1a" style="--c:#ff7a1a" aria-label="Orange highlight"></button>
+            <button type="button" class="swatch" data-color="#ffd60a" style="--c:#ffd60a" aria-label="Yellow highlight"></button>
+            <button type="button" class="swatch" data-color="#22c55e" style="--c:#22c55e" aria-label="Green highlight"></button>
+            <button type="button" class="swatch" data-color="#38bdf8" style="--c:#38bdf8" aria-label="Blue highlight"></button>
+            <button type="button" class="swatch" data-color="#f472b6" style="--c:#f472b6" aria-label="Pink highlight"></button>
+            <button type="button" class="swatch" data-color="#ffffff" style="--c:#ffffff" aria-label="White highlight"></button>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="captionBg" checked>
+            <span>Caption pinnadi dark background</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="previewTanglish">
+            <span>Preview-la Tanglish kaattu (Tamil-ku badhila)</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card privacy-card">
+        <h2>🔒 Privacy</h2>
+        <p>Indha tool full-a unga browser-laye run aagum. Script engayum send aagaadhu, server illa, account illa, tracking illa. Internet illama kooda page open panna work aagum.</p>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <img class="footer-logo" src="assets/logo.svg" alt="" width="40" height="40">
+    <p class="footer-brand"><strong>Tanglish Caption Studio</strong> <span class="by-danger">by Danger</span></p>
+    <p>Built by <strong>Danger — Full Stack Developer</strong> · free tools for Tamil creators.</p>
+    <p>Free open-source tool for Tamil creators, students &amp; teachers · MIT License · Contributions welcome — paarunga <code>CONTRIBUTING.md</code></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/transliterate.js"></script>
+<script src="js/captions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

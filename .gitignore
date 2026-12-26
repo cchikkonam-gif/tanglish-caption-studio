@@ -1,0 +1,12 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local test exports / scratch
+*.srt
+*.vtt
+!tests/*.srt
+tmp/
