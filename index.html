@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tanglish Caption Studio — free, private, offline tool to turn Tanglish scripts into editable Tamil captions with SRT/VTT export and 9:16 preview.">
 <meta name="theme-color" content="#0b0b10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tanglish Captions">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>Tanglish Caption Studio — Tanglish → Tamil Captions, Free</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="stylesheet" href="styles.css">
@@ -18,7 +24,7 @@
       <small><span class="by-danger">by Danger — Full Stack Developer</span><br>Tanglish → Tamil captions · free · offline</small>
     </span>
   </div>
-  <span class="badge">v1 · Open Source</span>
+  <span class="topbar-actions"><button type="button" class="btn btn-primary btn-small" id="installBtn" hidden>⬇ Install app</button><span class="badge">v1.1 · Android + iOS</span></span>
 </header>
 
 <main class="wrap">
@@ -107,8 +113,9 @@
           <button type="button" class="btn btn-secondary" data-export="txt-tamil">⬇ Caption text (.txt)</button>
           <button type="button" class="btn btn-ghost" data-export="copy-tamil">📋 Tamil copy pannu</button>
           <button type="button" class="btn btn-ghost" data-export="copy-srt">📋 SRT copy pannu</button>
+          <button type="button" class="btn btn-ghost" data-export="share-srt">📤 Share pannu (iOS/Android)</button>
         </div>
-        <p class="note">SRT/VTT file-a CapCut, Premiere, YouTube, VLC-la import panna mudiyum. File unga phone/computer-laye create aagum — engayum upload aagaadhu.</p>
+        <p class="note">SRT/VTT file-a CapCut, Premiere, YouTube, VLC-la import panna mudiyum. File unga phone/computer-laye create aagum — engayum upload aagaadhu. iPhone-la download block aana, <strong>Share pannu</strong> illa <strong>copy</strong> use pannunga.</p>
       </section>
     </div>
 
@@ -162,6 +169,12 @@
             <span>Preview-la Tanglish kaattu (Tamil-ku badhila)</span>
           </label>
         </div>
+      </section>
+
+      <section class="card install-card">
+        <h2>📱 App-a install pannu</h2>
+        <p><strong>Android (Chrome):</strong> mela varra <em>Install app</em> button, illana ⋮ menu → <em>Install app / Add to Home screen</em>.</p>
+        <p><strong>iPhone (Safari):</strong> Share button → <em>Add to Home Screen</em>. Apram home screen icon-la irundhu app maadhiri open aagum, offline-um work aagum.</p>
       </section>
 
       <section class="card privacy-card">

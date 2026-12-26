@@ -247,3 +247,28 @@ input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 36px
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* v1.1 — Android + iOS PWA polish */
+.topbar {
+  padding-top: calc(12px + env(safe-area-inset-top));
+  padding-left: calc(16px + env(safe-area-inset-left));
+  padding-right: calc(16px + env(safe-area-inset-right));
+}
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.wrap {
+  padding-left: calc(16px + env(safe-area-inset-left));
+  padding-right: calc(16px + env(safe-area-inset-right));
+  padding-bottom: calc(48px + env(safe-area-inset-bottom));
+}
+.btn, .seg, .swatch, .check-row { min-height: 44px; }
+.btn-small { min-height: 44px; }
+.icon-btn { min-width: 44px; min-height: 44px; }
+textarea, input, select { font-size: 16px; } /* prevents iOS Safari focus zoom */
+input[type="range"] { min-height: 44px; }
+.install-card p { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
+.install-card p:last-child { margin-bottom: 0; }
+.install-card strong { color: var(--text); }
+@media (max-width: 560px) {
+  .badge { display: none; }
+  .brand-text small { font-size: 11.5px; }
+}

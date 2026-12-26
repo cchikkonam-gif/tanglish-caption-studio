@@ -15,6 +15,9 @@
   <img alt="Free" src="https://img.shields.io/badge/Free-forever-ff7a1a">
   <img alt="Offline" src="https://img.shields.io/badge/Works-offline-0b0b10">
   <img alt="No uploads" src="https://img.shields.io/badge/No%20uploads-private-0b0b10">
+  <img alt="Android" src="https://img.shields.io/badge/Android-PWA-ff7a1a">
+  <img alt="iOS" src="https://img.shields.io/badge/iOS-PWA-0b0b10">
+  <img alt="Version" src="https://img.shields.io/badge/version-v1.1.0-ff7a1a">
 </p>
 
 A free, private, offline web tool that turns a Tanglish script (Tamil written in Roman script) into editable Tamil captions for Shorts, Reels, class videos and YouTube — with timing, a 9:16 preview, and SRT/VTT export.
@@ -30,7 +33,7 @@ Many Tamil creators think and draft scripts in Tanglish because typing Tamil scr
 - **Works offline** — open the page once and it keeps working without internet
 - **Phone-first** — big touch targets, designed for creators editing on mobile
 
-## Features (v1)
+## Features (v1.1)
 
 - Paste a Tanglish script — one caption per line, or auto-split by sentences / word count
 - Best-effort Tanglish → Tamil conversion (common-word dictionary of ~300 words + phonetic rules). **Output is fully editable** — conversion is a starting point, not a promise of perfection
@@ -39,6 +42,8 @@ Many Tamil creators think and draft scripts in Tanglish because typing Tamil scr
 - 9:16 phone preview (Shorts/Reels) with caption size, position (top/middle/bottom), highlight colour, background toggle, Tanglish/Tamil preview switch, and play-through preview using your timings
 - Export: **Tamil .srt**, **Tanglish .srt**, **Tamil .vtt**, plain caption **.txt**, plus copy-to-clipboard buttons
 - Sample script button so anyone can try it in one tap
+- **Installable PWA on Android + iOS** — home-screen app, full offline use after first load (service worker app-shell cache)
+- **Share export** via the native share sheet (Web Share API) — handy on iPhone where downloads can be awkward, with copy/download fallback
 
 ## How to use
 
@@ -49,6 +54,15 @@ Many Tamil creators think and draft scripts in Tanglish because typing Tamil scr
 5. Download the **Tamil .srt** (or Tanglish .srt / .vtt) and import it into CapCut, Premiere Pro, YouTube, VLC, etc.
 
 No installation, no build step, no dependencies.
+
+## Install as an app (Android + iOS)
+
+Live demo: https://cchikkonam-gif.github.io/tanglish-caption-studio/
+
+- **Android (Chrome):** open the demo, tap **Install app** (or ⋮ menu → *Install app / Add to Home screen*).
+- **iPhone/iPad (Safari):** open the demo, tap **Share** → **Add to Home Screen**. It then opens like an app and works offline.
+
+Honest iOS notes: Apple does not allow a true install prompt, so Add to Home Screen is manual; iOS may clear cached data if the app is unused for a long time, and file downloads can be restricted — use **Share pannu** or copy export there.
 
 ## Run locally / develop
 
@@ -75,13 +89,16 @@ js/app.js           UI wiring (browser only)
 tests/run-tests.js  dependency-free Node tests
 assets/logo.svg     Danger branding logo (original SVG)
 assets/banner.svg   README / social banner (original SVG)
+manifest.webmanifest PWA manifest (Android + iOS install)
+sw.js               service worker (offline app-shell cache)
 ```
 
 ## Known limits (honest list)
 
 - Transliteration is **best-effort**. Tanglish spelling varies a lot (`eppadi` / `epdi`), and Tamil has sounds Tanglish can't distinguish (ட vs த, ண vs ந vs ன, ல vs ள vs ழ). Common words are dictionary-checked; rare words follow sound rules and may need a manual fix. That's why every caption is editable.
 - Timing is estimated from your settings, not from actual audio. For frame-perfect sync, nudge timings in your editor.
-- No speech-to-text and no video rendering in v1 — this tool makes caption files, your editor does the rest.
+- No speech-to-text and no video rendering — this tool makes caption files, your editor does the rest.
+- PWA limits: iOS has no install prompt (manual Add to Home Screen), may evict offline cache after long disuse, and restricts some downloads (share/copy export is the fallback).
 
 ## Roadmap
 
@@ -90,7 +107,7 @@ assets/banner.svg   README / social banner (original SVG)
 - [ ] Caption style presets (karaoke highlight, word-by-word pop)
 - [ ] Burned-in caption image export per caption
 - [ ] Tamil → Tanglish reverse conversion
-- [ ] PWA install + full offline cache
+- [x] PWA install + full offline cache (v1.1, Android + iOS)
 - [ ] Optional on-device speech-to-text experiments (still no uploads)
 
 ## Contributing
